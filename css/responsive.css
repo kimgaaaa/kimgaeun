@@ -1,0 +1,121 @@
+/* 작은 PC에서 날짜 열과 본문 사이의 공간 조정 */
+@media (1025px <= width <= 1400px) {
+    :root {
+        --gutter: 6vw;
+    }
+
+    .about-inner {
+        grid-template-columns: minmax(0, 24fr) minmax(0, 36fr) minmax(0, 40fr);
+    }
+
+    .experience-list > li, .education-list > li {
+        column-gap: 10px;
+        grid-template-columns: max-content minmax(0, 1fr);
+    }
+}
+
+/* 태블릿 */
+@media (769px <= width <= 1024px) {
+    :root {
+        --gutter: 5vw;
+    }
+
+    .about-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 52px 36px;
+    }
+
+    .about-details {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+    }
+
+    .skills {
+        margin-top: 0;
+    }
+
+    .experience-list > li, .education-list > li {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .project {
+        gap: 32px;
+    }
+}
+
+/* 모바일 */
+@media (width <= 768px) {
+    :root {
+        --gutter: clamp(20px, 6vw, 44px);
+    }
+
+    .cover-top {
+        font-size: clamp(.625rem, 2.4vw, .875rem);
+    }
+
+    .cover-bottom p:last-child {
+        margin-bottom: 0;
+    }
+
+    .hero-avocado-image {
+        width: calc(600 * var(--cover-unit));
+    }
+
+    .hero-designer {
+        top: calc(50% + 15 * var(--cover-unit));
+    }
+
+    .footer-heading {
+        font-size: calc(245 * var(--cover-unit));
+    }
+
+    .about {
+        padding-block: 64px;
+    }
+
+    .about-inner {
+        grid-template-columns: 1fr;
+        gap: 44px;
+    }
+
+    .profile-info {
+        margin-top: 28px;
+    }
+
+    .experience {
+        padding-right: 0;
+    }
+
+    .experience-list > li, .education-list > li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .skills {
+        margin-top: 44px;
+    }
+
+    .skills-list li {
+        grid-template-columns: minmax(122px, 2fr) minmax(0, 3fr);
+        gap: 12px;
+    }
+
+    .project {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-block: 40px;
+        text-align: left;
+    }
+
+    .project-tous-les-jours .project-thumbnail {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .project-tous-les-jours .project-actions {
+        justify-content: start;
+    }
+}
