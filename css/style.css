@@ -486,20 +486,24 @@ body {
     text-align: right;
 }
 
-.project-selected-works .project-heading {
+.project-selected-works .project-heading,
+.project-orot .project-heading {
     margin-top: 5px;
 }
 
-.project-selected-works .project-actions {
+.project-selected-works .project-actions,
+.project-orot .project-actions {
     padding-bottom: 5px;
 }
 
-.project-selected-works .project-button {
+.project-selected-works .project-button,
+.project-orot .project-button {
     border-width: 0;
     box-shadow: inset 0 0 0 1px var(--project-accent);
 }
 
-.project-selected-works .project-thumbnail {
+.project-selected-works .project-thumbnail,
+.project-orot .project-thumbnail {
     --image-top: 0;
     --image-left: 0;
     background: #ececec;
@@ -546,12 +550,44 @@ body {
     }
 }
 
-/* 실무 디자인 갤러리 */
-html:has(.works-gallery[open]) {
+/* 오롯 */
+.project-orot {
+    --project-accent: #ec85a6;
+    padding-right: 1px;
+}
+
+.project-orot .project-actions {
+    padding-left: 10px;
+}
+
+.project-orot .project-button {
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+}
+
+.orot-viewer[open] {
+    background: rgb(0 0 0 / 88%);
+}
+
+.orot-viewer::backdrop {
+    background: transparent;
+}
+
+.orot-viewer img {
+    width: auto;
+    height: auto;
+    max-width: 85vw;
+    max-height: 85vh;
+}
+
+/* 실무 디자인 갤러리와 오롯 상세보기 공통 */
+html:has(.works-gallery[open], .orot-viewer[open]) {
     overflow: hidden;
 }
 
-.works-gallery {
+.works-gallery, .orot-viewer {
     width: 100%;
     height: 100%;
     max-width: none;
@@ -562,7 +598,7 @@ html:has(.works-gallery[open]) {
     color: white;
 }
 
-.works-gallery[open] {
+.works-gallery[open], .orot-viewer[open] {
     display: grid;
     place-items: center;
 }
@@ -589,7 +625,7 @@ html:has(.works-gallery[open]) {
     mix-blend-mode: plus-lighter;
 }
 
-.works-gallery button {
+.works-gallery button, .orot-viewer button {
     position: absolute;
     display: grid;
     place-items: center;
@@ -602,7 +638,7 @@ html:has(.works-gallery[open]) {
     cursor: pointer;
 }
 
-.works-gallery svg {
+.works-gallery svg, .orot-viewer svg {
     fill: none;
     stroke: currentColor;
     stroke-width: 2;

@@ -157,3 +157,45 @@ if (gallery && galleryTrigger && selectedWorks.length) {
         galleryTrigger.focus({ preventScroll: true });
     });
 }
+
+/* 오롯 X배너 상세보기 */
+const orotViewer = document.querySelector("#orot-viewer");
+const orotTrigger = document.querySelector('[aria-controls="orot-viewer"]');
+
+if (orotViewer && orotTrigger) {
+    let fade;
+    let closing = false;
+
+    function fadeViewer(from, opacity) {
+        fade?.cancel();
+        fade = orotViewer.animate([{ opacity: from }, { opacity }], {
+            duration: reducedMotion.matches ? 0 : 240,
+            easing: "ease-in-out"
+        });
+        return fade;
+    }
+
+    function closeViewer() {
+        if (closing) return;
+        closing = true;
+        fadeViewer(getComputedStyle(orotViewer).opacity, 0).onfinish = () => {
+            orotViewer.close();
+            orotTrigger.focus({ preventScroll: true });
+            closing = false;
+        };
+    }
+
+    orotTrigger.addEventListener("click", () => {
+        orotViewer.showModal();
+        fadeViewer(0, 1);
+    });
+
+    orotViewer.querySelector(".gallery-close").addEventListener("click", closeViewer);
+    orotViewer.addEventListener("click", (event) => {
+        if (event.target === orotViewer) closeViewer();
+    });
+    orotViewer.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        closeViewer();
+    });
+}
