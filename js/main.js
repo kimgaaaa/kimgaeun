@@ -35,11 +35,11 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
 
 /* 실무 디자인 갤러리: 표시 순서대로 파일명을 추가하거나 삭제합니다. */
 const selectedWorks = [
-    "work-01.jpg", "work-02.jpg", "work-03.jpg", "work-04.jpg", "work-05.jpg",
-    "work-06.jpg", "work-07.jpg", "work-08.jpg", "work-09.jpg", "work-10.jpg",
-    "work-11.jpg", "work-12.jpg", "work-13.jpg", "work-14.jpg", "work-15.jpg",
-    "work-16.jpg", "work-17.jpg", "work-18.jpg", "work-19.jpg", "work-20.jpg",
-    "work-21.jpg", "work-22.jpg", "work-23.jpg", "work-24.jpg", "work-25.jpg"
+    "work-01.jpeg", "work-02.jpeg", "work-03.jpeg", "work-04.jpeg", "work-05.jpeg",
+    "work-06.jpeg", "work-07.jpeg", "work-08.jpeg", "work-09.jpeg", "work-10.jpeg",
+    "work-11.jpeg", "work-12.jpeg", "work-13.jpeg", "work-14.jpeg", "work-15.jpeg",
+    "work-16.jpeg", "work-17.jpeg", "work-18.jpeg", "work-19.jpeg", "work-20.jpeg",
+    "work-21.jpeg", "work-22.jpeg", "work-23.jpeg", "work-24.jpeg", "work-25.jpeg"
 ];
 
 const gallery = document.querySelector("#works-gallery");
