@@ -212,7 +212,7 @@
                         <p>실무 프로젝트 · 엠파트너 · 2024.12–2026.04</p>
                     </div>
                     <div class="project-actions">
-                        <a href="#" class="project-button project-button-primary btn-detail">작업물 상세보기</a>
+                        <a href="#" class="project-button project-button-primary btn-detail" aria-haspopup="dialog" aria-controls="works-gallery">작업물 상세보기</a>
                     </div>
                 </div>
                 <figure class="project-thumbnail">
@@ -221,6 +221,21 @@
             </article>
         </section>
     </main>
+
+    <!-- 실무 디자인 갤러리 -->
+    <dialog class="works-gallery" id="works-gallery" aria-label="실무 디자인 작업물">
+        <button type="button" class="gallery-close" aria-label="갤러리 닫기" autofocus>
+            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6L26 26M26 6L6 26"/></svg>
+        </button>
+        <button type="button" class="gallery-prev" aria-label="이전 작업물">
+            <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M24 4L10 18L24 32"/></svg>
+        </button>
+        <div class="gallery-stage" role="status"></div>
+        <button type="button" class="gallery-next" aria-label="다음 작업물">
+            <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M12 4L26 18L12 32"/></svg>
+        </button>
+        <p class="gallery-count" aria-live="polite"></p>
+    </dialog>
 
     <!-- 마무리 표지 -->
     <footer class="footer cover">
