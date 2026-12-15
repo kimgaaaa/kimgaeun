@@ -571,27 +571,22 @@ html:has(.works-gallery[open]) {
     background: rgb(0 0 0 / 88%);
 }
 
+.gallery-stage {
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+
 .gallery-stage img {
+    grid-area: 1 / 1;
     width: min(85vw, 85vh * var(--ratio));
     max-height: 85vh;
     object-fit: contain;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .gallery-stage img {
-        animation: gallery-slide .36s var(--ease);
-    }
-}
-
-@keyframes gallery-slide {
-    from {
-        opacity: 0;
-        transform: translateX(var(--slide-offset, 0));
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+/* 두 이미지의 불투명도가 겹칠 때 배경이 비쳐 어두워지지 않도록 합니다. */
+.gallery-stage img + img {
+    mix-blend-mode: plus-lighter;
 }
 
 .works-gallery button {

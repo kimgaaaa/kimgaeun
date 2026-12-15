@@ -50,32 +50,80 @@ if (gallery && galleryTrigger && selectedWorks.length) {
     const stage = gallery.querySelector(".gallery-stage");
     const count = gallery.querySelector(".gallery-count");
     const formatNumber = (number) => String(number).padStart(2, "0");
+    const total = selectedWorks.length;
+    const wrapIndex = (index) => (index + total) % total;
+    const images = new Map();
     let currentIndex = 0;
-    let pendingImage;
+    let requestId = 0;
+    let transition = Promise.resolve();
 
-    function showWork(index) {
-        const total = selectedWorks.length;
-        const direction = stage.firstElementChild ? Math.sign(index - currentIndex) : 0;
-        currentIndex = (index + total) % total;
-        const number = formatNumber(currentIndex + 1);
-        count.textContent = `${number} / ${formatNumber(total)}`;
+    function loadWork(index) {
+        if (!images.has(index)) {
+            const image = new Image();
+            image.alt = `실무 디자인 작업물 ${formatNumber(index + 1)}`;
+            image.src = `./images/selected-works/${selectedWorks[index]}`;
+            images.set(index, image);
+        }
+        return images.get(index);
+    }
 
-        // 빠르게 넘길 때 늦게 도착한 이전 이미지는 표시하지 않습니다.
-        const image = new Image();
-        pendingImage = image;
-        image.alt = `실무 디자인 작업물 ${number}`;
-        image.onload = () => {
-            if (pendingImage !== image) return;
-            image.style.setProperty("--ratio", image.naturalWidth / image.naturalHeight);
-            image.style.setProperty("--slide-offset", `${direction * 6}vw`);
+    function preloadNeighbors(index) {
+        const nearby = [wrapIndex(index - 1), index, wrapIndex(index + 1)];
+        for (const key of images.keys()) {
+            if (!nearby.includes(key)) images.delete(key);
+        }
+        nearby.forEach(loadWork);
+    }
+
+    async function crossfade(previous, image, direction) {
+        const offset = direction * 14;
+        const options = { duration: 320, easing: "ease-in-out", fill: "both" };
+        previous.setAttribute("aria-hidden", "true");
+        stage.append(image);
+        const outgoing = previous.animate([
+            { opacity: 1, transform: "translateX(0)" },
+            { opacity: 0, transform: `translateX(${-offset}px)` }
+        ], options);
+        const incoming = image.animate([
+            { opacity: 0, transform: `translateX(${offset}px)` },
+            { opacity: 1, transform: "translateX(0)" }
+        ], options);
+        await Promise.allSettled([outgoing.finished, incoming.finished]);
+        previous.remove();
+        previous.removeAttribute("aria-hidden");
+        outgoing.cancel();
+        incoming.cancel();
+    }
+
+    async function showWork(index) {
+        const id = ++requestId;
+        const direction = Math.sign(index - currentIndex);
+        currentIndex = wrapIndex(index);
+
+        // 진행 중인 전환이 끝나면 누적된 입력의 최종 이미지만 디코딩합니다.
+        await transition;
+        if (id !== requestId || !gallery.open) return;
+        const image = loadWork(currentIndex);
+        try {
+            await image.decode();
+        } catch {
+            if (id !== requestId || !gallery.open) return;
+            images.delete(currentIndex);
+            if (!stage.firstElementChild) stage.textContent = "작업물 이미지를 불러올 수 없습니다.";
+            return;
+        }
+        if (id !== requestId || !gallery.open) return;
+
+        count.textContent = `${formatNumber(currentIndex + 1)} / ${formatNumber(total)}`;
+        preloadNeighbors(currentIndex);
+        const previous = stage.firstElementChild;
+        if (previous === image) return;
+        image.style.setProperty("--ratio", image.naturalWidth / image.naturalHeight);
+        if (!previous || reducedMotion.matches) {
             stage.replaceChildren(image);
-        };
-        image.onerror = () => {
-            if (pendingImage === image) {
-                stage.textContent = "작업물 이미지를 불러올 수 없습니다.";
-            }
-        };
-        image.src = `./images/selected-works/${selectedWorks[currentIndex]}`;
+        } else {
+            transition = crossfade(previous, image, direction);
+        }
     }
 
     galleryTrigger.addEventListener("click", (event) => {
@@ -101,7 +149,10 @@ if (gallery && galleryTrigger && selectedWorks.length) {
 
     // Escape 닫기는 기본 dialog 동작을 사용합니다.
     gallery.addEventListener("close", () => {
-        pendingImage = null;
+        requestId++;
+        stage.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+        images.clear();
+        count.textContent = "";
         stage.replaceChildren();
         galleryTrigger.focus({ preventScroll: true });
     });
