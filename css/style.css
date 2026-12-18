@@ -223,6 +223,7 @@ body {
     width: min(86%, 267.3px);
     height: auto;
     aspect-ratio: 267.3 / 333.9;
+    object-fit: cover;
 }
 
 .profile-intro {
