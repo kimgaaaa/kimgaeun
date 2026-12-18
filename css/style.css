@@ -220,10 +220,29 @@ body {
 }
 
 .profile-image {
+    position: relative;
+    overflow: hidden;
     width: min(86%, 267.3px);
     height: auto;
     aspect-ratio: 267.3 / 333.9;
-    object-fit: cover;
+}
+
+/* Figma 프로필 프레임 안에서 원본 사진의 크기와 잘리는 위치를 유지합니다. */
+.profile-image img {
+    position: absolute;
+    left: calc(-29 / 267.3 * 100%);
+    top: calc(-26 / 333.9 * 100%);
+    width: calc(320 / 267.3 * 100%);
+    max-width: none;
+    height: auto;
+}
+
+.profile-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid #ddd;
+    pointer-events: none;
 }
 
 .profile-intro {
